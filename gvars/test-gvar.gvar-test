@@ -1,0 +1,6 @@
+
+return test_gvar.EXAMPLE_CONSTANT
+---
+3
+---
+name: example constant is corrects

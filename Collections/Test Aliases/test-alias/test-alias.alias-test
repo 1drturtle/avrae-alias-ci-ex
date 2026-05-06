@@ -1,0 +1,5 @@
+!test-alias
+---
+This is an Example Alias
+---
+name: Alias gives expected output

@@ -1,0 +1,36 @@
+name: Test and Update Avrae Collections
+
+on:
+    pull_request:
+    push:
+
+jobs:
+    test:
+        name: Test aliases and gvars
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: 1drturtle/avrae-ls@main
+              with:
+                  test-path: .
+                  config-path: .github/avrae/ci.avraels.json
+                  avrae-token: ${{ secrets.AVRAE_TOKEN }}
+
+    update:
+        name: Update Avrae collections
+        runs-on: ubuntu-latest
+        needs: test
+        # only run if we are pushing to main (prevents deployment from PR or other branches)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        steps:
+            - uses: actions/checkout@v6
+            - id: modified-files
+              uses: jitterbit/get-changed-files@master
+              with:
+                  format: "json"
+            - uses: 1drturtle/avrae-autoupdate@main
+              with:
+                  avrae_token: "${{ secrets.AVRAE_TOKEN }}"
+                  modified_files: "${{ steps.modified-files.outputs.added_modified }}"
+                  collections_id_file_name: "collections.json"
+                  gvars_id_file_name: "gvars.json"
