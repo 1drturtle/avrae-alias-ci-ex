@@ -199,6 +199,8 @@ The test runner imports the sibling gvar module automatically, then compares the
 7. Open a pull request and confirm the test job passes.
 8. Merge to `main` and confirm the update job publishes the changed files.
 
+Note: the first commit you make will likely not work, since the "files changed" detector doesn't work well. Make another commit with a change to an alias and observe the workflow.
+
 ## More Details
 
 Use the upstream docs for full behavior and edge cases:
